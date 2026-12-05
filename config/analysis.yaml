@@ -1,0 +1,34 @@
+# Caminhos relativos são interpretados a partir da pasta que contém este README.
+data:
+  path: inputs/data/acoes_brasileiras_top10_2anos.csv
+  datetime_column: data
+
+analysis:
+  # Vinte retornos anteriores por ativo formam a entrada para prever um pregão.
+  lookback: 20
+  horizon: 1
+  # Frações aplicadas às datas dos retornos. O restante compõe o teste.
+  train_fraction: 0.7
+  validation_fraction: 0.15
+  random_seed: 42
+  batch_size: 32
+  learning_rate: 0.001
+  # Limite de épocas e número de épocas sem melhora permitido na validação.
+  epochs: 100
+  patience: 12
+  device: cpu
+  torch_num_threads: 1
+  models:
+    - persistence
+    - arima_1_0_0
+    - mlp
+    - rnn
+    - lstm
+    - gru
+    - tcn
+    - transformer
+    - informer_lite
+    - autoformer_lite
+    - fedformer_lite
+    - patchtst
+    - itransformer
